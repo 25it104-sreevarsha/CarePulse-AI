@@ -1,0 +1,86 @@
+{% extends "base.html" %}
+{% block title %}CarePulse AI — 24×7 Healthcare Chatbot System{% endblock %}
+{% block content %}
+<section class="hero">
+  <div class="hero-grid">
+    <div>
+      <div class="hero-eyebrow">● 24×7 AI Health Triage &amp; Care Navigation</div>
+      <h1>Smarter Healthcare Support, <span>Instant Answers</span></h1>
+      <p class="hero-lead">
+        Describe symptoms in plain language or voice, receive structured triage guidance with emergency red-flag detection, browse qualified specialists, and book clinic appointments — all in one clean, secure platform.
+      </p>
+      <div class="hero-cta">
+        <a href="/chat" class="btn btn-primary btn-lg">Start AI Consultation →</a>
+        <a href="/appointments" class="btn btn-secondary btn-lg">Browse Specialists</a>
+      </div>
+      <div class="hero-trust">
+        <span>✓ 25+ Healthcare Intents</span>
+        <span>✓ Emergency Red-Flag Alerts</span>
+        <span>✓ 10 Specialist Profiles</span>
+        <span>✓ Hashed Auth &amp; Parameterized DB</span>
+      </div>
+    </div>
+
+    <div class="hero-preview">
+      <div class="hero-preview-header">
+        <div>
+          <strong>CarePulse AI Assistant</strong>
+          <div style="font-size:0.78rem;opacity:0.9;">NLP Symptom Triage Engine</div>
+        </div>
+        <span style="display:inline-flex;align-items:center;gap:0.4rem;font-size:0.78rem;">
+          <span class="status-dot"></span> Online
+        </span>
+      </div>
+      <div class="hero-preview-body">
+        <div class="mini-bubble user">I've had a fever and headache since yesterday.</div>
+        <div class="mini-bubble bot">
+          <strong>Triage: Urgent · General Physician</strong><br>
+          Rest, hydrate with ORS or warm soups, and monitor temperature every 4–6 hours. Seek care promptly if fever exceeds 103°F (39.4°C) or lasts &gt;3 days.
+        </div>
+        <div class="mini-bubble user">Can I book a doctor today?</div>
+        <div class="mini-bubble bot">
+          Yes! <strong>Dr. Ananya Rao</strong> (General Physician) has an open slot <strong>Today at 4:30 PM</strong>.
+        </div>
+        <form id="homeTryForm" style="display:flex;gap:0.5rem;margin-top:0.3rem;">
+          <input id="homeTryInput" type="text" class="form-control" placeholder="Try: first aid for burns..." />
+          <button type="submit" class="btn btn-primary btn-sm">Ask</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="container">
+  <div class="page-heading">
+    <h2 style="margin:0 0 0.3rem;font-size:1.55rem;">Complete Healthcare Experience</h2>
+    <p>Rebuilt from the ground up with real NLP healthcare logic, secure backend routes, and modern responsive design.</p>
+  </div>
+
+  <div class="grid-4">
+    <div class="card feature-card">
+      <div class="feature-icon">🩺</div>
+      <h3>Symptom Triage &amp; NLP</h3>
+      <p>Weighted TF-IDF scoring, synonym expansion, fuzzy typo tolerance, and symptom extraction across 18 common conditions.</p>
+    </div>
+    <div class="card feature-card">
+      <div class="feature-icon">🚨</div>
+      <h3>Emergency Red Flags</h3>
+      <p>Instant high-priority safety banners for chest pain, breathing distress, stroke signs, severe bleeding, or crisis keywords.</p>
+    </div>
+    <div class="card feature-card">
+      <div class="feature-icon">📅</div>
+      <h3>Specialist Booking</h3>
+      <p>Filter 10 doctors by specialty, view next available slots &amp; fees, book appointments, and cancel or review anytime.</p>
+    </div>
+    <div class="card feature-card">
+      <div class="feature-icon">📊</div>
+      <h3>Live Care Analytics</h3>
+      <p>Track conversations, category distribution, triage severity breakdown, top symptoms, and average NLP match confidence.</p>
+    </div>
+  </div>
+
+  <div class="disclaimer-box" style="margin-top:2rem;">
+    <strong>Medical Disclaimer:</strong> CarePulse AI provides general health education and triage guidance for informational purposes only. It is not a medical device and does not replace evaluation, diagnosis, or prescription from a licensed physician.
+  </div>
+</section>
+{% endblock %}

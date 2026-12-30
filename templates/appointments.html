@@ -1,0 +1,91 @@
+{% extends "base.html" %}
+{% block title %}Doctors &amp; Appointments — CarePulse AI{% endblock %}
+{% block content %}
+<div class="container">
+  <div class="page-heading">
+    <h1>Specialists &amp; Appointments</h1>
+    <p>Filter qualified doctors by specialty, compare consultation fees, and book or manage your clinic appointments.</p>
+  </div>
+
+  <div class="filter-bar">
+    <input id="doctorSearch" type="search" class="form-control" placeholder="Search doctor name, specialty, or qualification..." />
+    <select id="specialtyFilter" class="form-control" style="max-width:260px;">
+      <option value="All">All Specialties</option>
+    </select>
+  </div>
+
+  <div id="doctorsGrid" class="grid-3"></div>
+
+  <div class="card" style="margin-top:2rem;">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem;flex-wrap:wrap;gap:0.5rem;">
+      <h2 style="margin:0;font-size:1.2rem;">Scheduled Appointments</h2>
+      <span class="badge badge-neutral">Live Storage</span>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Booking ID</th>
+            <th>Patient</th>
+            <th>Doctor</th>
+            <th>Date &amp; Time</th>
+            <th>Status</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody id="appointmentsTableBody"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- Booking Modal -->
+<div id="bookingModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="bookingModalTitle">
+  <div class="modal-card">
+    <div class="modal-header">
+      <h2 id="bookingModalTitle">Book Appointment</h2>
+      <button id="closeBookingModal" type="button" class="btn btn-ghost btn-sm" aria-label="Close">✕</button>
+    </div>
+    <p id="bookDoctorLabel" style="margin:0 0 1rem;color:var(--primary);font-weight:600;"></p>
+    <div id="bookingAlert" class="alert"></div>
+    <form id="bookingForm">
+      <input type="hidden" id="bookDoctorId" />
+      <div class="form-group">
+        <label for="bookName">Patient Full Name</label>
+        <input id="bookName" type="text" class="form-control" required placeholder="e.g. Riya Patel" />
+      </div>
+      <div class="grid-2">
+        <div class="form-group">
+          <label for="bookEmail">Email Address</label>
+          <input id="bookEmail" type="email" class="form-control" required placeholder="you@example.com" />
+        </div>
+        <div class="form-group">
+          <label for="bookPhone">Phone Number</label>
+          <input id="bookPhone" type="tel" class="form-control" placeholder="9876543210" />
+        </div>
+      </div>
+      <div class="grid-2">
+        <div class="form-group">
+          <label for="bookDate">Preferred Date</label>
+          <input id="bookDate" type="date" class="form-control" required />
+        </div>
+        <div class="form-group">
+          <label for="bookTime">Time Slot</label>
+          <select id="bookTime" class="form-control" required>
+            <option value="09:30 AM">09:30 AM</option>
+            <option value="11:00 AM">11:00 AM</option>
+            <option value="02:00 PM">02:00 PM</option>
+            <option value="04:30 PM" selected>04:30 PM</option>
+            <option value="06:00 PM">06:00 PM</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-group">
+        <label for="bookReason">Symptoms / Reason for Visit</label>
+        <textarea id="bookReason" rows="2" class="form-control" placeholder="Brief description of symptoms..."></textarea>
+      </div>
+      <button type="submit" class="btn btn-primary" style="width:100%;">Confirm Appointment</button>
+    </form>
+  </div>
+</div>
+{% endblock %}

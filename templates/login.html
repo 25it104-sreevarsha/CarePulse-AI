@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}Sign In — CarePulse AI{% endblock %}
+{% block content %}
+<div class="auth-wrap">
+  <div class="card" style="padding:2rem;">
+    <h1 style="margin:0 0 0.3rem;font-size:1.6rem;">Welcome back</h1>
+    <p style="margin:0 0 1.4rem;color:var(--text-muted);font-size:0.92rem;">Sign in to save your chat history and manage appointments.</p>
+
+    <div id="authAlert" class="alert"></div>
+
+    <form id="loginForm">
+      <div class="form-group">
+        <label for="email">Email Address</label>
+        <input id="email" type="email" class="form-control" required autocomplete="email" placeholder="demo@carepulse.health" />
+      </div>
+      <div class="form-group">
+        <label for="password">Password</label>
+        <input id="password" type="password" class="form-control" required autocomplete="current-password" placeholder="••••••••" />
+      </div>
+      <button type="submit" class="btn btn-primary" style="width:100%;margin-bottom:0.65rem;">Sign In</button>
+      <button type="button" id="fillDemoBtn" class="btn btn-secondary btn-sm" style="width:100%;">Use Demo Account Credentials</button>
+    </form>
+
+    <p style="margin:1.25rem 0 0;font-size:0.88rem;color:var(--text-muted);text-align:center;">
+      New to CarePulse AI? <a href="/register">Create an account</a>
+    </p>
+  </div>
+</div>
+{% endblock %}

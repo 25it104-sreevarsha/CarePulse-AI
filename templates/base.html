@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{% block title %}CarePulse AI — Healthcare Chatbot System{% endblock %}</title>
+  <meta name="description" content="AI-powered 24x7 healthcare chatbot for symptom triage, first-aid guidance, specialist discovery, and appointment scheduling." />
+  <link rel="stylesheet" href="/static/css/app.css" />
+  <script>
+    (function(){
+      var t = localStorage.getItem("carepulse_theme");
+      if (t === "dark" || (!t && window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches)) {
+        document.documentElement.setAttribute("data-theme", "dark");
+      }
+    })();
+  </script>
+</head>
+<body data-page="{{ page }}">
+  <div class="emergency-strip">
+    Medical emergency (chest pain, difficulty breathing, stroke signs)? Call <strong>108 / 112 / 911</strong> immediately. Mental health crisis line: <strong>14416</strong> / <strong>988</strong>.
+  </div>
+
+  <header class="site-header">
+    <div class="nav-wrap" id="navWrap">
+      <a href="/" class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 12h-4l-3 9L9 3l-3 9H2"/>
+          </svg>
+        </div>
+        <span>CarePulse AI <small>Healthcare Assistant</small></span>
+      </a>
+
+      <button class="nav-toggle" id="navToggle" type="button" aria-label="Toggle Menu">☰</button>
+
+      <ul class="nav-links">
+        <li><a href="/" class="{{ 'active' if page == 'home' else '' }}">Home</a></li>
+        <li><a href="/chat" class="{{ 'active' if page == 'chat' else '' }}">AI Chatbot</a></li>
+        <li><a href="/appointments" class="{{ 'active' if page == 'appointments' else '' }}">Doctors &amp; Booking</a></li>
+        <li><a href="/dashboard" class="{{ 'active' if page == 'dashboard' else '' }}">Analytics</a></li>
+        <li><a href="/faq" class="{{ 'active' if page == 'faq' else '' }}">Health FAQ</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <button id="themeToggle" class="theme-toggle" type="button" title="Toggle dark mode" aria-label="Toggle dark mode">🌙</button>
+        <div id="navAuthSlot" style="display:flex;align-items:center;gap:0.5rem;">
+          <a href="/login" class="btn btn-ghost btn-sm">Sign In</a>
+          <a href="/register" class="btn btn-primary btn-sm">Get Started</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>
+        <strong>CarePulse AI Healthcare Chatbot</strong> — Informational health guidance &amp; scheduling demo. Not a substitute for professional medical diagnosis or treatment.
+      </div>
+      <div>24×7 AI Support · MIT License · Python Flask + NLP</div>
+    </div>
+  </footer>
+
+  <script src="/static/js/app.js"></script>
+</body>
+</html>

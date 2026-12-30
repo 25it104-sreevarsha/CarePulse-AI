@@ -1,0 +1,87 @@
+{% extends "base.html" %}
+{% block title %}AI Healthcare Chatbot — CarePulse AI{% endblock %}
+{% block content %}
+<div class="container">
+  <div class="chat-layout">
+    <section class="card chat-window">
+      <div class="chat-topbar">
+        <div class="chat-title-group">
+          <div class="bot-avatar">CP</div>
+          <div>
+            <strong style="display:block;line-height:1.2;">CarePulse AI Assistant</strong>
+            <span style="font-size:0.78rem;color:var(--routine);">● Active · Text &amp; Voice Ready</span>
+          </div>
+        </div>
+        <div style="display:flex;gap:0.45rem;">
+          <button id="chatExportBtn" class="btn btn-secondary btn-sm" type="button">Export</button>
+          <button id="chatClearBtn" class="btn btn-ghost btn-sm" type="button">Clear</button>
+        </div>
+      </div>
+
+      <div id="emergencyBanner" class="emergency-banner" role="alert">
+        <span>🚨 Potential emergency detected — call <strong>108 / 112 / 911</strong> immediately or visit the nearest ER.</span>
+        <a href="/faq" class="btn btn-danger btn-sm">Helplines</a>
+      </div>
+
+      <div id="chatMessages" class="chat-messages" aria-live="polite"></div>
+
+      <button id="scrollBottomBtn" class="scroll-bottom-btn" type="button" title="Scroll to latest" aria-label="Scroll to latest">↓</button>
+
+      <div class="chip-bar">
+        <button class="chip" type="button" data-prompt="I have a fever and headache">Fever &amp; headache</button>
+        <button class="chip" type="button" data-prompt="I have chest pain and shortness of breath">Chest pain (Emergency)</button>
+        <button class="chip" type="button" data-prompt="First aid for burns">First aid: Burns</button>
+        <button class="chip" type="button" data-prompt="Diabetes diet tips">Diabetes diet</button>
+        <button class="chip" type="button" data-prompt="I have a skin rash and itching">Skin rash</button>
+        <button class="chip" type="button" data-prompt="Tips for better sleep">Sleep tips</button>
+      </div>
+
+      <div class="chat-input-bar">
+        <button id="chatVoiceBtn" class="btn btn-secondary" type="button" title="Voice input" aria-label="Voice input">🎤</button>
+        <textarea id="chatInput" rows="1" maxlength="1000" placeholder="Describe your symptoms or ask a health question... (Enter to send)"></textarea>
+        <span id="chatCharCount" class="char-counter">0/1000</span>
+        <button id="chatSendBtn" class="btn btn-primary" type="button">Send</button>
+      </div>
+    </section>
+
+    <aside class="sidebar-stack">
+      <div class="card sidebar-card">
+        <h3>Live Triage Summary</h3>
+        <div class="kv-row">
+          <span>Triage Level</span>
+          <span id="sidebarTriage" class="badge badge-info">INFO</span>
+        </div>
+        <div class="kv-row">
+          <span>Recommended Care</span>
+          <strong id="sidebarSpecialty">General Physician</strong>
+        </div>
+        <div style="margin-top:0.85rem;">
+          <div style="font-size:0.8rem;font-weight:600;color:var(--text-soft);margin-bottom:0.45rem;">Detected Symptoms</div>
+          <div id="sidebarSymptoms" class="symptom-pills">
+            <span style="font-size:0.84rem;color:var(--text-soft)">No symptoms detected yet. Describe how you feel to start triage.</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="card sidebar-card">
+        <h3>Quick Actions</h3>
+        <div style="display:flex;flex-direction:column;gap:0.5rem;">
+          <a href="/appointments" class="btn btn-primary btn-sm" style="width:100%;">📅 Book Specialist Appointment</a>
+          <a href="/faq" class="btn btn-secondary btn-sm" style="width:100%;">📖 Search Health FAQ</a>
+          <a href="/dashboard" class="btn btn-secondary btn-sm" style="width:100%;">📊 View Chat Analytics</a>
+        </div>
+      </div>
+
+      <div class="card sidebar-card" style="border-left:4px solid var(--emergency);">
+        <h3>Emergency Helplines</h3>
+        <div class="kv-row"><span>Ambulance / Emergency</span><strong>108 / 112 / 911</strong></div>
+        <div class="kv-row"><span>Mental Health (India)</span><strong>14416</strong></div>
+        <div class="kv-row"><span>Crisis Line (US/CA)</span><strong>988</strong></div>
+        <p style="font-size:0.78rem;color:var(--text-soft);margin:0.65rem 0 0;">
+          Always seek immediate emergency attention for severe chest pain, breathing distress, stroke signs, or uncontrolled bleeding.
+        </p>
+      </div>
+    </aside>
+  </div>
+</div>
+{% endblock %}

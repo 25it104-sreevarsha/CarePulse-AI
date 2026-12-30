@@ -1,0 +1,846 @@
+{
+  "metadata": {
+    "name": "CarePulse AI Healthcare Assistant",
+    "version": "2.0.0",
+    "disclaimer": "CarePulse AI provides general health information only and is not a substitute for professional medical advice, diagnosis, or treatment. Always consult a qualified healthcare provider or call emergency services for urgent symptoms."
+  },
+  "emergency_keywords": [
+    "chest pain",
+    "heart attack",
+    "shortness of breath",
+    "difficulty breathing",
+    "can't breathe",
+    "cannot breathe",
+    "stroke",
+    "face drooping",
+    "slurred speech",
+    "severe bleeding",
+    "unconscious",
+    "passed out",
+    "seizure",
+    "anaphylaxis",
+    "swelling throat",
+    "poisoning",
+    "overdose",
+    "suicidal",
+    "kill myself",
+    "self harm",
+    "end my life",
+    "coughing blood",
+    "severe head injury"
+  ],
+  "synonyms": {
+    "pyrexia": "fever",
+    "temp": "fever",
+    "temperature": "fever",
+    "hot": "fever",
+    "migraine": "headache",
+    "cephalgia": "headache",
+    "tummy": "stomach",
+    "belly": "stomach",
+    "abdomen": "stomach",
+    "abdominal": "stomach",
+    "nausea": "vomiting",
+    "throw up": "vomiting",
+    "puke": "vomiting",
+    "flu": "cold",
+    "runny nose": "cold",
+    "sneezing": "cold",
+    "sore throat": "throat",
+    "breathless": "breathing",
+    "wheezing": "breathing",
+    "bp": "blood pressure",
+    "hypertension": "blood pressure",
+    "sugar": "diabetes",
+    "glucose": "diabetes",
+    "doc": "doctor",
+    "physician": "doctor",
+    "appt": "appointment",
+    "schedule": "appointment",
+    "book": "appointment",
+    "meds": "medicine",
+    "medication": "medicine",
+    "pills": "medicine",
+    "itch": "rash",
+    "itchy": "rash",
+    "hives": "rash",
+    "anxious": "anxiety",
+    "depressed": "stress",
+    "panic": "anxiety",
+    "sleepless": "insomnia",
+    "tired": "fatigue",
+    "weak": "fatigue",
+    "exhausted": "fatigue"
+  },
+  "symptoms_catalog": [
+    { "name": "Fever", "keywords": ["fever", "temperature", "chills", "pyrexia", "feverish"], "specialty": "General Physician", "severity": "moderate" },
+    { "name": "Headache", "keywords": ["headache", "migraine", "head pain", "head ache"], "specialty": "Neurologist", "severity": "low" },
+    { "name": "Cough", "keywords": ["cough", "coughing", "dry cough", "phlegm"], "specialty": "Pulmonologist", "severity": "low" },
+    { "name": "Sore Throat", "keywords": ["sore throat", "throat pain", "swallowing"], "specialty": "ENT Specialist", "severity": "low" },
+    { "name": "Shortness of Breath", "keywords": ["shortness of breath", "difficulty breathing", "breathless", "can't breathe", "cannot breathe", "wheezing"], "specialty": "Emergency / Pulmonologist", "severity": "emergency" },
+    { "name": "Chest Pain", "keywords": ["chest pain", "chest tightness", "heart attack", "pressure in chest"], "specialty": "Emergency / Cardiologist", "severity": "emergency" },
+    { "name": "Stomach Pain", "keywords": ["stomach pain", "abdominal pain", "belly ache", "tummy ache", "cramps", "gastritis", "acidity"], "specialty": "Gastroenterologist", "severity": "moderate" },
+    { "name": "Nausea / Vomiting", "keywords": ["nausea", "vomiting", "vomit", "throw up", "diarrhea", "loose motion"], "specialty": "Gastroenterologist", "severity": "moderate" },
+    { "name": "Skin Rash", "keywords": ["rash", "itching", "hives", "eczema", "red spots", "allergy"], "specialty": "Dermatologist", "severity": "low" },
+    { "name": "Joint / Back Pain", "keywords": ["back pain", "joint pain", "knee pain", "arthritis", "sprain", "swelling"], "specialty": "Orthopedist", "severity": "low" },
+    { "name": "Dizziness", "keywords": ["dizzy", "dizziness", "vertigo", "lightheaded", "faint"], "specialty": "General Physician", "severity": "moderate" },
+    { "name": "Fatigue", "keywords": ["fatigue", "tired", "weakness", "exhausted", "low energy"], "specialty": "General Physician", "severity": "low" },
+    { "name": "Anxiety / Stress", "keywords": ["anxiety", "stress", "panic", "depressed", "sad", "overwhelmed"], "specialty": "Psychiatrist", "severity": "moderate" },
+    { "name": "Insomnia", "keywords": ["insomnia", "can't sleep", "cannot sleep", "sleepless", "poor sleep"], "specialty": "Sleep / General Physician", "severity": "low" },
+    { "name": "High Blood Sugar", "keywords": ["diabetes", "blood sugar", "glucose", "excessive thirst"], "specialty": "Endocrinologist", "severity": "moderate" },
+    { "name": "High Blood Pressure", "keywords": ["blood pressure", "hypertension", "bp high"], "specialty": "Cardiologist", "severity": "moderate" },
+    { "name": "Burn / Cut", "keywords": ["burn", "scald", "cut", "wound", "bleeding"], "specialty": "General Physician", "severity": "moderate" },
+    { "name": "Severe Bleeding", "keywords": ["severe bleeding", "won't stop bleeding", "coughing blood", "blood in vomit"], "specialty": "Emergency Medicine", "severity": "emergency" }
+  ],
+  "intents": [
+    {
+      "tag": "greeting",
+      "category": "General",
+      "triage": "info",
+      "specialty": "General Physician",
+      "patterns": [
+        "hi",
+        "hello",
+        "hey",
+        "good morning",
+        "good afternoon",
+        "good evening",
+        "is anyone there",
+        "whats up",
+        "help me",
+        "start"
+      ],
+      "responses": [
+        "Hello! I'm **CarePulse AI**, your 24×7 healthcare assistant. You can describe your symptoms, ask about first aid, explore health tips, find a specialist, or book an appointment. How can I help you today?",
+        "Welcome to **CarePulse AI**! Tell me how you're feeling or pick a topic like symptom check, specialist finder, or appointment booking."
+      ],
+      "follow_ups": [
+        "I have a fever and headache",
+        "Show available doctors",
+        "How do I book an appointment?",
+        "First aid for burns"
+      ]
+    },
+    {
+      "tag": "emergency_cardiac",
+      "category": "Emergency",
+      "triage": "emergency",
+      "specialty": "Emergency Medicine",
+      "patterns": [
+        "chest pain",
+        "heart attack",
+        "chest tightness",
+        "pain radiating to left arm",
+        "pressure in chest",
+        "chest pain and shortness of breath",
+        "severe chest discomfort",
+        "difficulty breathing and chest pain"
+      ],
+      "responses": [
+        "🚨 **Potential Medical Emergency Detected:** Chest pain, pressure, or difficulty breathing requires **immediate emergency care**. Please call your local emergency number (**108 / 112 / 911**) right away or go to the nearest emergency room. Do **not** drive yourself. Sit upright, try to stay calm, and alert someone nearby."
+      ],
+      "follow_ups": [
+        "Emergency helpline numbers",
+        "Hospital location and hours"
+      ]
+    },
+    {
+      "tag": "emergency_stroke_breathing",
+      "category": "Emergency",
+      "triage": "emergency",
+      "specialty": "Emergency Medicine",
+      "patterns": [
+        "shortness of breath",
+        "cannot breathe",
+        "can't breathe",
+        "stroke",
+        "face drooping",
+        "slurred speech",
+        "seizure",
+        "unconscious",
+        "passed out",
+        "severe bleeding",
+        "anaphylaxis",
+        "swelling throat",
+        "coughing blood",
+        "overdose",
+        "poisoning"
+      ],
+      "responses": [
+        "🚨 **Urgent Emergency Alert:** These symptoms may indicate a life-threatening condition. Please **call emergency services (108 / 112 / 911) immediately**. If someone is unresponsive or struggling to breathe, keep them monitored and follow dispatcher instructions until help arrives."
+      ],
+      "follow_ups": [
+        "Hospital location and hours",
+        "First aid basics"
+      ]
+    },
+    {
+      "tag": "emergency_mental_health",
+      "category": "Emergency",
+      "triage": "emergency",
+      "specialty": "Psychiatrist",
+      "patterns": [
+        "suicidal",
+        "kill myself",
+        "end my life",
+        "self harm",
+        "want to die",
+        "hurting myself"
+      ],
+      "responses": [
+        "💙 **You are not alone — please reach out right now.** If you are in immediate danger, call your local emergency number (**112 / 911**), or contact a crisis helpline: **Tele-MANAS 14416** (India), **988** (US/Canada), or **116 123** (UK). A compassionate counselor is available 24×7 to support you."
+      ],
+      "follow_ups": [
+        "Talk to a psychiatrist",
+        "Stress management tips"
+      ]
+    },
+    {
+      "tag": "fever_flu",
+      "category": "Symptoms",
+      "triage": "urgent",
+      "specialty": "General Physician",
+      "patterns": [
+        "i have a fever",
+        "high fever",
+        "fever and headache",
+        "fever and body ache",
+        "chills and fever",
+        "running a temperature",
+        "viral fever",
+        "flu symptoms",
+        "fever for 3 days"
+      ],
+      "responses": [
+        "A **fever** is often your body fighting an infection. For mild fever in adults:\n• **Hydrate well** with water, oral rehydration solution (ORS), or warm soup.\n• **Rest** in a comfortable, cool room and wear light clothing.\n• **Monitor temperature** every 4–6 hours.\n• Consider standard OTC fever reducers only if safe for you (ask a pharmacist/doctor first).\n\n⚠️ **See a doctor promptly** if fever exceeds **103°F (39.4°C)**, lasts more than **3 days**, or comes with stiff neck, rash, confusion, or trouble breathing."
+      ],
+      "follow_ups": [
+        "Book a General Physician",
+        "I also have a sore throat",
+        "What should I eat during fever?"
+      ]
+    },
+    {
+      "tag": "cold_cough",
+      "category": "Symptoms",
+      "triage": "routine",
+      "specialty": "Pulmonologist",
+      "patterns": [
+        "common cold",
+        "runny nose",
+        "sneezing",
+        "dry cough",
+        "wet cough",
+        "coughing",
+        "sore throat",
+        "nasal congestion",
+        "blocked nose",
+        "throat pain"
+      ],
+      "responses": [
+        "Mild **cold, cough, or sore throat** symptoms are commonly viral and usually improve within 7–10 days:\n• Warm **salt-water gargles** (½ tsp salt in warm water) help soothe throat pain.\n• **Steam inhalation** and warm liquids (ginger tea, honey-lemon water for adults/kids >1 yr) ease congestion.\n• Get extra rest and avoid smoke or cold drafts.\n\n⚠️ Consult a **General Physician or Pulmonologist** if cough lasts over 2 weeks, produces blood, or you develop wheezing or high fever."
+      ],
+      "follow_ups": [
+        "I have a fever too",
+        "Show ENT or Pulmonology doctors",
+        "Book an appointment"
+      ]
+    },
+    {
+      "tag": "headache_migraine",
+      "category": "Symptoms",
+      "triage": "routine",
+      "specialty": "Neurologist",
+      "patterns": [
+        "headache",
+        "bad headache",
+        "migraine",
+        "head pain",
+        "throbbing head",
+        "tension headache",
+        "eye strain headache"
+      ],
+      "responses": [
+        "Common triggers for **headaches & migraines** include dehydration, eye strain, stress, skipped meals, and poor sleep:\n• Drink a large glass of **water** and rest in a quiet, darkened room.\n• Apply a **cool compress** to your forehead or a warm pack to tense neck muscles.\n• Take a break from bright screens (follow the 20-20-20 rule).\n\n⚠️ Seek urgent care for a **sudden \"thunderclap\" headache**, head injury, fever with stiff neck, vision loss, or weakness/numbness."
+      ],
+      "follow_ups": [
+        "Book a Neurologist",
+        "I have a fever and headache",
+        "Tips for better sleep"
+      ]
+    },
+    {
+      "tag": "stomach_digestive",
+      "category": "Symptoms",
+      "triage": "urgent",
+      "specialty": "Gastroenterologist",
+      "patterns": [
+        "stomach pain",
+        "abdominal pain",
+        "acidity",
+        "acid reflux",
+        "indigestion",
+        "bloating",
+        "nausea",
+        "vomiting",
+        "diarrhea",
+        "loose motion",
+        "food poisoning",
+        "constipation"
+      ],
+      "responses": [
+        "For mild **stomach upset, acidity, or diarrhea**:\n• Sip **ORS (oral rehydration solution)** or clear fluids slowly to prevent dehydration.\n• Stick to bland, easy-to-digest foods (banana, rice, toast, yogurt).\n• Avoid spicy, oily, caffeinated, or very heavy meals for 24–48 hours.\n\n⚠️ Consult a **Gastroenterologist** if pain is severe or concentrated in the lower right abdomen, vomiting persists >24 hours, there is blood in stool/vomit, or signs of dehydration appear."
+      ],
+      "follow_ups": [
+        "Book a Gastroenterologist",
+        "Hydration tips",
+        "What foods soothe acidity?"
+      ]
+    },
+    {
+      "tag": "skin_allergy",
+      "category": "Symptoms",
+      "triage": "routine",
+      "specialty": "Dermatologist",
+      "patterns": [
+        "skin rash",
+        "itching",
+        "itchy skin",
+        "hives",
+        "eczema",
+        "allergy",
+        "allergic reaction",
+        "red spots on skin",
+        "acne",
+        "fungal infection"
+      ],
+      "responses": [
+        "Mild **rashes or skin irritation** can come from allergies, heat, dryness, or contact irritants:\n• Wash the area gently with mild, fragrance-free soap and lukewarm water.\n• Apply a **cool compress** or gentle soothing moisturizer and avoid scratching.\n• Avoid newly introduced soaps, detergents, or fabrics until evaluated.\n\n🚨 Seek **emergency care** if a rash spreads rapidly with **lip/face/throat swelling** or trouble breathing."
+      ],
+      "follow_ups": [
+        "Book a Dermatologist",
+        "First aid for insect bites"
+      ]
+    },
+    {
+      "tag": "bone_joint_pain",
+      "category": "Symptoms",
+      "triage": "routine",
+      "specialty": "Orthopedist",
+      "patterns": [
+        "back pain",
+        "lower back pain",
+        "joint pain",
+        "knee pain",
+        "shoulder pain",
+        "neck pain",
+        "sprain",
+        "muscle pain",
+        "arthritis",
+        "swollen ankle"
+      ],
+      "responses": [
+        "For mild **sprains, muscle soreness, or joint aches**, try the **RICE** method:\n• **Rest** the affected area and avoid heavy lifting.\n• **Ice** wrapped in cloth for 15–20 minutes every few hours (first 48 hrs).\n• **Compression** with a snug (not tight) elastic bandage.\n• **Elevation** above heart level if swollen.\n\n⚠️ See an **Orthopedist** for severe pain, visible deformity, inability to bear weight, or numbness/tingling."
+      ],
+      "follow_ups": [
+        "Book an Orthopedist",
+        "Posture and ergonomic tips"
+      ]
+    },
+    {
+      "tag": "diabetes_care",
+      "category": "Chronic Care",
+      "triage": "routine",
+      "specialty": "Endocrinologist",
+      "patterns": [
+        "diabetes",
+        "diabetes diet tips",
+        "blood sugar",
+        "high sugar",
+        "glucose control",
+        "prediabetes",
+        "insulin",
+        "hba1c"
+      ],
+      "responses": [
+        "Managing **diabetes** effectively combines nutrition, activity, monitoring, and medical follow-up:\n• Focus on **high-fiber, low-glycemic foods** (non-starchy vegetables, legumes, whole grains, lean protein).\n• Walk **20–30 minutes daily** (especially after meals) to improve insulin sensitivity.\n• Limit sugary drinks, refined carbs, and late-night heavy snacks.\n• Track fasting/post-meal blood sugar and **HbA1c** as advised by your doctor.\n\nNever adjust prescribed insulin or medications without your **Endocrinologist's** guidance."
+      ],
+      "follow_ups": [
+        "Book an Endocrinologist",
+        "Blood pressure tips",
+        "Healthy diet advice"
+      ]
+    },
+    {
+      "tag": "hypertension",
+      "category": "Chronic Care",
+      "triage": "urgent",
+      "specialty": "Cardiologist",
+      "patterns": [
+        "blood pressure",
+        "high blood pressure",
+        "hypertension",
+        "bp chart",
+        "low blood pressure",
+        "bp high"
+      ],
+      "responses": [
+        "For adults, typical **normal blood pressure** is below **120/80 mmHg**. Healthy habits to manage BP:\n• Keep sodium intake modest (limit processed & packaged salty foods).\n• Stay active with regular aerobic exercise (150 min/week as approved by your doctor).\n• Practice stress reduction, limit alcohol, and avoid smoking.\n• Measure BP at home after sitting quietly for 5 minutes.\n\n🚨 Seek urgent medical help if BP reads **≥180/120 mmHg**, especially with chest pain, headache, or vision changes."
+      ],
+      "follow_ups": [
+        "Book a Cardiologist",
+        "Stress management tips"
+      ]
+    },
+    {
+      "tag": "mental_wellness",
+      "category": "Wellness",
+      "triage": "routine",
+      "specialty": "Psychiatrist",
+      "patterns": [
+        "stress",
+        "anxiety",
+        "feeling anxious",
+        "panic attack",
+        "mental health",
+        "depression",
+        "burnout",
+        "feeling overwhelmed",
+        "mindfulness",
+        "relaxation"
+      ],
+      "responses": [
+        "Your **mental well-being** matters just as much as physical health. When feeling stressed or anxious:\n• Try **4-4-6 breathing**: inhale 4s, hold 4s, exhale slowly for 6s (repeat 5 times).\n• Ground yourself with the **5-4-3-2-1** sensory technique.\n• Prioritize regular sleep, sunlight, brief movement, and talking with someone you trust.\n\nConsider speaking with a **Psychiatrist or Therapist** if anxiety, low mood, or burnout lasts more than 2 weeks or disrupts daily life."
+      ],
+      "follow_ups": [
+        "Book a Psychiatrist",
+        "Tips for better sleep"
+      ]
+    },
+    {
+      "tag": "sleep_insomnia",
+      "category": "Wellness",
+      "triage": "info",
+      "specialty": "General Physician",
+      "patterns": [
+        "insomnia",
+        "cant sleep",
+        "can't sleep",
+        "sleep tips",
+        "better sleep",
+        "trouble sleeping",
+        "poor sleep",
+        "sleep hygiene"
+      ],
+      "responses": [
+        "Most adults thrive on **7–9 hours** of quality sleep. Try these evidence-based **sleep hygiene** tips:\n• Keep a consistent bedtime and wake time (even on weekends).\n• Dim lights and step away from screens **45–60 minutes** before bed.\n• Avoid caffeine after mid-afternoon and heavy meals right before sleeping.\n• Keep your bedroom cool, quiet, and dark."
+      ],
+      "follow_ups": [
+        "Stress management tips",
+        "I feel fatigued during the day"
+      ]
+    },
+    {
+      "tag": "first_aid_burns_cuts",
+      "category": "First Aid",
+      "triage": "urgent",
+      "specialty": "General Physician",
+      "patterns": [
+        "first aid for burns",
+        "burn",
+        "minor burn",
+        "scald",
+        "cut",
+        "wound care",
+        "first aid",
+        "how to treat a burn",
+        "bleeding cut",
+        "insect bite"
+      ],
+      "responses": [
+        "**First Aid Quick Guide:**\n• **Minor Burns:** Hold under **cool (not icy) running water for 10–20 minutes**. Do **not** apply ice, butter, toothpaste, or pop blisters. Cover loosely with a sterile non-stick bandage.\n• **Minor Cuts:** Apply gentle firm pressure with clean gauze to stop bleeding, rinse with clean water, and cover with a sterile bandage.\n\n⚠️ Seek medical care for deep/large burns, burns on face/hands/joints, electrical/chemical burns, or wounds that won't stop bleeding."
+      ],
+      "follow_ups": [
+        "Emergency helpline numbers",
+        "Book a General Physician"
+      ]
+    },
+    {
+      "tag": "nutrition_hydration",
+      "category": "Wellness",
+      "triage": "info",
+      "specialty": "General Physician",
+      "patterns": [
+        "healthy diet",
+        "diet tips",
+        "nutrition",
+        "hydration",
+        "how much water",
+        "weight loss",
+        "healthy eating",
+        "exercise",
+        "fitness",
+        "balanced meal"
+      ],
+      "responses": [
+        "Core pillars of everyday **nutrition & wellness**:\n• **Plate balance:** ½ colorful vegetables/fruits, ¼ lean protein, ¼ whole grains.\n• **Hydration:** Aim for ~2–3 liters of fluids daily (adjust for heat, exercise, and medical conditions).\n• **Movement:** 150 min/week of moderate activity (brisk walking, cycling, swimming) plus 2 strength sessions.\n• Limit ultra-processed foods, excess added sugars, and trans fats."
+      ],
+      "follow_ups": [
+        "Diabetes diet tips",
+        "Sleep hygiene tips"
+      ]
+    },
+    {
+      "tag": "vaccination_preventive",
+      "category": "Preventive Care",
+      "triage": "info",
+      "specialty": "General Physician",
+      "patterns": [
+        "vaccine",
+        "vaccination",
+        "immunization",
+        "flu shot",
+        "tetanus",
+        "health checkup",
+        "preventive screening",
+        "annual checkup"
+      ],
+      "responses": [
+        "Staying current on **vaccinations & preventive screenings** protects you long-term:\n• Common adult vaccines include annual **influenza**, **Tdap/tetanus booster** (every 10 yrs), **Hepatitis B**, and age/risk-appropriate boosters.\n• Routine screenings often include blood pressure, fasting glucose/HbA1c, lipid panel, CBC, and vitamin D/B12.\n\nBook a **General Physician** visit to personalize your vaccination and checkup plan."
+      ],
+      "follow_ups": [
+        "Book a health checkup",
+        "Show available doctors"
+      ]
+    },
+    {
+      "tag": "medication_safety",
+      "category": "Medication",
+      "triage": "info",
+      "specialty": "General Physician",
+      "patterns": [
+        "medicine",
+        "medication",
+        "dosage",
+        "antibiotics",
+        "side effects",
+        "prescription",
+        "can i take paracetamol",
+        "painkiller",
+        "drug interaction"
+      ],
+      "responses": [
+        "Safe **medication guidelines**:\n• Always follow the **prescribed dosage** and complete full courses of antibiotics.\n• Check active ingredients to avoid accidental **double-dosing** (many cold meds already contain paracetamol/acetaminophen).\n• Never share prescription medicines or combine supplements with prescriptions without checking with a doctor or pharmacist.\n\nI cannot prescribe doses personally — please consult a licensed physician for individualized dosing."
+      ],
+      "follow_ups": [
+        "Book a consultation",
+        "Show available doctors"
+      ]
+    },
+    {
+      "tag": "fatigue_dizziness",
+      "category": "Symptoms",
+      "triage": "routine",
+      "specialty": "General Physician",
+      "patterns": [
+        "fatigue",
+        "always tired",
+        "weakness",
+        "dizzy",
+        "dizziness",
+        "lightheaded",
+        "low energy",
+        "vertigo"
+      ],
+      "responses": [
+        "Persistent **fatigue or dizziness** can result from dehydration, poor sleep, anemia (low iron), vitamin B12/D deficiency, thyroid imbalance, or low blood pressure:\n• Sit or lie down immediately if dizzy to prevent falls.\n• Rehydrate and check whether you skipped a meal.\n• Consider discussing a routine lab panel (**CBC, iron, thyroid, B12, vitamin D, glucose**) with a **General Physician**.\n\n🚨 Seek urgent care if dizziness occurs with chest pain, slurred speech, weakness on one side, or fainting."
+      ],
+      "follow_ups": [
+        "Book a General Physician",
+        "Sleep hygiene tips"
+      ]
+    },
+    {
+      "tag": "pediatric_care",
+      "category": "Specialties",
+      "triage": "urgent",
+      "specialty": "Pediatrician",
+      "patterns": [
+        "child fever",
+        "baby fever",
+        "pediatrician",
+        "kids cough",
+        "toddler sick",
+        "infant",
+        "children health"
+      ],
+      "responses": [
+        "Children need age-appropriate evaluation:\n• Any fever of **100.4°F (38°C) or higher in an infant under 3 months** is a **medical urgency** — contact a pediatrician or ER immediately.\n• Keep older children hydrated and monitor breathing, alertness, and wet diapers.\n• Avoid aspirin in children and teens, and always verify pediatric medication dosing by weight with a **Pediatrician**."
+      ],
+      "follow_ups": [
+        "Book a Pediatrician",
+        "Emergency helpline numbers"
+      ]
+    },
+    {
+      "tag": "appointment_booking",
+      "category": "Appointments",
+      "triage": "info",
+      "specialty": "General Physician",
+      "patterns": [
+        "book appointment",
+        "schedule appointment",
+        "book a doctor",
+        "see a doctor",
+        "consultation",
+        "book a cardiologist",
+        "book dermatologist",
+        "appointment",
+        "reschedule"
+      ],
+      "responses": [
+        "You can easily **book an appointment** right here! Open the **Specialists & Appointments** page to pick a specialist, choose your preferred date & time slot, add your symptoms/reason, and receive instant confirmation."
+      ],
+      "follow_ups": [
+        "Show available doctors",
+        "Clinic hours and location"
+      ],
+      "action": { "label": "Book Appointment", "href": "/appointments" }
+    },
+    {
+      "tag": "find_doctors",
+      "category": "Appointments",
+      "triage": "info",
+      "specialty": "General Physician",
+      "patterns": [
+        "find doctors",
+        "show available doctors",
+        "specialists",
+        "list of doctors",
+        "cardiologist",
+        "dermatologist",
+        "neurologist",
+        "orthopedist",
+        "ent specialist",
+        "gastroenterologist"
+      ],
+      "responses": [
+        "CarePulse Clinic features specialists across **General Medicine, Cardiology, Dermatology, Neurology, Pediatrics, Orthopedics, Gastroenterology, Endocrinology, Pulmonology, ENT, and Psychiatry**. Visit the **Specialists & Appointments** page to filter by specialty, compare consultation fees, and book online."
+      ],
+      "follow_ups": [
+        "Book an appointment",
+        "Clinic hours and location"
+      ],
+      "action": { "label": "Browse Specialists", "href": "/appointments" }
+    },
+    {
+      "tag": "clinic_hours",
+      "category": "Hospital Info",
+      "triage": "info",
+      "specialty": "General Physician",
+      "patterns": [
+        "hours",
+        "opening hours",
+        "when are you open",
+        "clinic timings",
+        "hospital hours",
+        "emergency helpline",
+        "contact",
+        "address",
+        "location",
+        "phone number"
+      ],
+      "responses": [
+        "**CarePulse Medical Support Info:**\n• **OPD Consultations:** Mon–Sat, 8:00 AM – 8:00 PM | Sun, 9:00 AM – 2:00 PM\n• **Emergency & Ambulance:** Open **24×7** (Call **108 / 112 / 911**)\n• **Mental Health Crisis Line:** **14416** (Tele-MANAS) / **988** (US)\n• **AI Chatbot:** Available **24×7** online for guidance & appointment booking."
+      ],
+      "follow_ups": [
+        "Book an appointment",
+        "Show available doctors"
+      ]
+    },
+    {
+      "tag": "thanks",
+      "category": "General",
+      "triage": "info",
+      "specialty": "General Physician",
+      "patterns": [
+        "thanks",
+        "thank you",
+        "appreciate it",
+        "helpful",
+        "great help"
+      ],
+      "responses": [
+        "You're very welcome! Wishing you good health. Let me know if you have any other symptoms or questions.",
+        "Glad I could help! Stay hydrated, rest well, and reach out anytime you need health guidance."
+      ],
+      "follow_ups": [
+        "Book an appointment",
+        "Healthy diet tips"
+      ]
+    },
+    {
+      "tag": "goodbye",
+      "category": "General",
+      "triage": "info",
+      "specialty": "General Physician",
+      "patterns": [
+        "bye",
+        "goodbye",
+        "see you later",
+        "cya",
+        "i am leaving",
+        "exit",
+        "done"
+      ],
+      "responses": [
+        "Take care and stay healthy! I'm available 24×7 whenever you need support. Goodbye!",
+        "Goodbye! Remember to consult a doctor if symptoms worsen or persist."
+      ],
+      "follow_ups": []
+    },
+    {
+      "tag": "about_bot",
+      "category": "General",
+      "triage": "info",
+      "specialty": "General Physician",
+      "patterns": [
+        "what is your name",
+        "who are you",
+        "what can you do",
+        "about you",
+        "are you a doctor"
+      ],
+      "responses": [
+        "I'm **CarePulse AI**, an intelligent healthcare support chatbot designed for 24×7 symptom triage, general health guidance, first-aid basics, specialist discovery, and appointment scheduling. I am **not a licensed doctor**, so always consult a qualified physician for formal diagnosis and prescriptions."
+      ],
+      "follow_ups": [
+        "I have a fever and headache",
+        "Show available doctors",
+        "First aid for burns"
+      ]
+    }
+  ],
+  "doctors": [
+    {
+      "id": "doc-1",
+      "name": "Dr. Ananya Rao",
+      "specialty": "General Physician",
+      "qualifications": "MBBS, MD (Internal Medicine)",
+      "experience_years": 12,
+      "rating": 4.9,
+      "fee": 500,
+      "availability": "Mon–Sat · 9:00 AM – 6:00 PM",
+      "next_slot": "Today, 4:30 PM",
+      "languages": ["English", "Hindi", "Kannada"]
+    },
+    {
+      "id": "doc-2",
+      "name": "Dr. Vikram Mehta",
+      "specialty": "Cardiologist",
+      "qualifications": "MBBS, MD, DM (Cardiology)",
+      "experience_years": 16,
+      "rating": 4.9,
+      "fee": 1200,
+      "availability": "Mon–Fri · 10:00 AM – 5:00 PM",
+      "next_slot": "Tomorrow, 10:30 AM",
+      "languages": ["English", "Hindi"]
+    },
+    {
+      "id": "doc-3",
+      "name": "Dr. Priya Nair",
+      "specialty": "Dermatologist",
+      "qualifications": "MBBS, MD (Dermatology)",
+      "experience_years": 9,
+      "rating": 4.8,
+      "fee": 700,
+      "availability": "Tue–Sun · 11:00 AM – 7:00 PM",
+      "next_slot": "Today, 6:00 PM",
+      "languages": ["English", "Malayalam", "Hindi"]
+    },
+    {
+      "id": "doc-4",
+      "name": "Dr. Rohan Kulkarni",
+      "specialty": "Neurologist",
+      "qualifications": "MBBS, MD, DM (Neurology)",
+      "experience_years": 14,
+      "rating": 4.8,
+      "fee": 1100,
+      "availability": "Mon–Fri · 9:30 AM – 4:30 PM",
+      "next_slot": "Tomorrow, 11:00 AM",
+      "languages": ["English", "Marathi", "Hindi"]
+    },
+    {
+      "id": "doc-5",
+      "name": "Dr. Sneha Deshmukh",
+      "specialty": "Pediatrician",
+      "qualifications": "MBBS, MD (Pediatrics)",
+      "experience_years": 11,
+      "rating": 4.9,
+      "fee": 650,
+      "availability": "Mon–Sat · 8:30 AM – 5:30 PM",
+      "next_slot": "Today, 5:15 PM",
+      "languages": ["English", "Hindi", "Marathi"]
+    },
+    {
+      "id": "doc-6",
+      "name": "Dr. Arjun Sharma",
+      "specialty": "Orthopedist",
+      "qualifications": "MBBS, MS (Orthopedics)",
+      "experience_years": 13,
+      "rating": 4.7,
+      "fee": 850,
+      "availability": "Mon–Sat · 10:00 AM – 6:30 PM",
+      "next_slot": "Tomorrow, 2:00 PM",
+      "languages": ["English", "Hindi"]
+    },
+    {
+      "id": "doc-7",
+      "name": "Dr. Meera Iyer",
+      "specialty": "Gastroenterologist",
+      "qualifications": "MBBS, MD, DM (Gastroenterology)",
+      "experience_years": 10,
+      "rating": 4.8,
+      "fee": 950,
+      "availability": "Mon–Fri · 11:00 AM – 6:00 PM",
+      "next_slot": "Tomorrow, 3:30 PM",
+      "languages": ["English", "Tamil", "Hindi"]
+    },
+    {
+      "id": "doc-8",
+      "name": "Dr. Kavita Menon",
+      "specialty": "Psychiatrist",
+      "qualifications": "MBBS, MD (Psychiatry)",
+      "experience_years": 10,
+      "rating": 4.9,
+      "fee": 900,
+      "availability": "Mon–Sat · 10:00 AM – 7:00 PM",
+      "next_slot": "Today, 5:00 PM",
+      "languages": ["English", "Hindi", "Malayalam"]
+    },
+    {
+      "id": "doc-9",
+      "name": "Dr. Siddharth Verma",
+      "specialty": "Endocrinologist",
+      "qualifications": "MBBS, MD, DM (Endocrinology)",
+      "experience_years": 11,
+      "rating": 4.8,
+      "fee": 1000,
+      "availability": "Tue–Sat · 9:30 AM – 5:00 PM",
+      "next_slot": "Tomorrow, 1:00 PM",
+      "languages": ["English", "Hindi"]
+    },
+    {
+      "id": "doc-10",
+      "name": "Dr. Neha Kapoor",
+      "specialty": "Pulmonologist",
+      "qualifications": "MBBS, MD (Pulmonary Medicine)",
+      "experience_years": 8,
+      "rating": 4.7,
+      "fee": 800,
+      "availability": "Mon–Sat · 9:00 AM – 5:30 PM",
+      "next_slot": "Today, 4:00 PM",
+      "languages": ["English", "Hindi", "Punjabi"]
+    }
+  ]
+}

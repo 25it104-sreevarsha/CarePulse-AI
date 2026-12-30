@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Health FAQ &amp; First Aid — CarePulse AI{% endblock %}
+{% block content %}
+<div class="container">
+  <div class="page-heading">
+    <h1>Health FAQ &amp; Knowledge Base</h1>
+    <p>Search verified general health topics, first-aid basics, chronic-care tips, and emergency helplines directly from <code>intent.json</code>.</p>
+  </div>
+
+  <div class="filter-bar">
+    <input id="faqSearch" type="search" class="form-control" placeholder="Search symptoms, burns, diabetes, sleep, vaccines..." />
+    <select id="faqCategory" class="form-control" style="max-width:240px;">
+      <option value="All">All Categories</option>
+    </select>
+  </div>
+
+  <div id="faqList" class="faq-list"></div>
+
+  <div class="disclaimer-box" style="margin-top:1.75rem;">
+    Need urgent personalized help? Start an <a href="/chat">AI Consultation</a> or <a href="/appointments">book a specialist</a>. For emergencies, call <strong>108 / 112 / 911</strong>.
+  </div>
+</div>
+{% endblock %}

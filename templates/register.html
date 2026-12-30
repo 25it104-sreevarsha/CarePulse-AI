@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}Create Account — CarePulse AI{% endblock %}
+{% block content %}
+<div class="auth-wrap">
+  <div class="card" style="padding:2rem;">
+    <h1 style="margin:0 0 0.3rem;font-size:1.6rem;">Create your account</h1>
+    <p style="margin:0 0 1.4rem;color:var(--text-muted);font-size:0.92rem;">Passwords are securely hashed (PBKDF2/scrypt) before storage.</p>
+
+    <div id="authAlert" class="alert"></div>
+
+    <form id="registerForm">
+      <div class="form-group">
+        <label for="fullName">Full Name</label>
+        <input id="fullName" type="text" class="form-control" required placeholder="Alex Rivera" />
+      </div>
+      <div class="form-group">
+        <label for="email">Email Address</label>
+        <input id="email" type="email" class="form-control" required autocomplete="email" placeholder="alex@example.com" />
+      </div>
+      <div class="form-group">
+        <label for="phone">Phone Number (optional)</label>
+        <input id="phone" type="tel" class="form-control" placeholder="9876543210" />
+      </div>
+      <div class="form-group">
+        <label for="password">Password (min 8 characters)</label>
+        <input id="password" type="password" class="form-control" required minlength="8" autocomplete="new-password" placeholder="At least 8 characters" />
+      </div>
+      <button type="submit" class="btn btn-primary" style="width:100%;">Create Account</button>
+    </form>
+
+    <p style="margin:1.25rem 0 0;font-size:0.88rem;color:var(--text-muted);text-align:center;">
+      Already have an account? <a href="/login">Sign in</a>
+    </p>
+  </div>
+</div>
+{% endblock %}

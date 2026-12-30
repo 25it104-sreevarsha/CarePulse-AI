@@ -1,0 +1,30 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+venv/
+.venv/
+env/
+*.egg-info/
+
+# Unused legacy template assets (crop/bank/college mashup)
+chatbot/static/
+chatbot/templates/
+
+# Environment & Secrets
+.env
+.env.local
+
+# Local runtime databases & logs
+*.db
+*.sqlite
+*.sqlite3
+preview_data.json
+uploads/
+*.log
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
